@@ -1,0 +1,985 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fortnite Case Clicker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="boot-loader-screen" class="boot-loader-screen" aria-live="polite">
+    <div class="boot-loader-bg"></div>
+    <div class="boot-loader-overlay"></div>
+    <div class="boot-loader-panel">
+      <div class="boot-loader-title">Loading</div>
+      <p id="boot-loader-status" class="boot-loader-status">Preparing startup resources...</p>
+      <div class="boot-loader-bar-wrap">
+        <div class="boot-loader-bar-track">
+          <div id="boot-loader-fill" class="boot-loader-bar-fill"></div>
+          <div id="boot-loader-percent" class="boot-loader-percent">0%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div id="app">
+    <section id="start-screen" class="screen start-screen hidden">
+      <div id="start-screen-bg" class="start-screen-bg"></div>
+      <div class="start-screen-overlay"></div>
+
+      <div class="start-screen-content">
+        <div class="start-logo-anim-wrap">
+          <div class="start-logo-ripple start-logo-ripple-1" aria-hidden="true"></div>
+          <div class="start-logo-ripple start-logo-ripple-2" aria-hidden="true"></div>
+          <div class="start-logo-aura" aria-hidden="true"></div>
+          <img
+            id="start-screen-main-logo"
+            class="start-screen-main-logo animated-start-logo"
+            src="Start Screen UI IMG/fncc-game-logo-2.0.png"
+            alt="Fortnite Case Clicker"
+            draggable="false"
+          >
+        </div>
+
+        <div class="start-screen-menu-panel">
+          <div class="startscreen-actions">
+            <button id="continue-btn" class="primary">Continue</button>
+            <button id="new-game-btn">New Game</button>
+            <button id="load-game-btn">Load Game</button>
+            <button id="reset-save-btn" class="danger">Reset Save</button>
+            <button id="start-settings-btn">Settings</button>
+          </div>
+
+          <aside class="start-info-panels">
+            <section class="start-info-card">
+              <h3>Save Status</h3>
+              <div class="save-status-row"><span>Save found</span><strong id="save-status-found">No</strong></div>
+              <div class="save-status-row"><span>Version</span><strong id="save-status-version">-</strong></div>
+              <div class="save-status-row"><span>Last saved</span><strong id="save-status-last-saved">-</strong></div>
+              <div class="save-status-row"><span>Last seen</span><strong id="save-status-last-seen">-</strong></div>
+              <p id="save-status-message" class="card-message"></p>
+            </section>
+
+            <section id="offline-panel" class="start-info-card hidden">
+              <h3>Offline Earnings</h3>
+              <p id="offline-panel-text"></p>
+              <div class="offline-actions">
+                <button id="offline-collect-btn" class="primary">Collect</button>
+                <button id="offline-dismiss-btn">Dismiss</button>
+              </div>
+            </section>
+
+            <section id="start-panel-host" class="start-info-card start-panel-host hidden" aria-live="polite"></section>
+          </aside>
+        </div>
+
+        <img
+          id="start-screen-graphic"
+          class="start-screen-graphic"
+          src="Start Screen UI IMG/startscreen-graphic.png"
+          alt="Start Screen Graphic"
+          draggable="false"
+        >
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen hidden app-shell">
+      <header class="game-header">
+        <div class="header-title-block">
+          <span class="header-overline">Game Overview</span>
+          <strong class="header-title-text">Fortnite Case Clicker</strong>
+        </div>
+        <div class="header-stats">
+          <div class="stat-card">
+            <span class="label">V-Bucks</span>
+            <span id="header-vb" class="value">0</span>
+            <span id="header-display-name" class="header-display-name">Player</span>
+          </div>
+          <div class="stat-card">
+            <span class="label">Chips</span>
+            <span id="header-chips" class="value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="label">Level</span>
+            <span id="header-level" class="value">1</span>
+          </div>
+          <div class="stat-card">
+            <span class="label">Prestige</span>
+            <span id="header-prestige" class="value">0</span>
+          </div>
+          <div class="stat-card">
+            <span class="label">Prestige Tier</span>
+            <span id="header-prestige-name" class="value">None</span>
+          </div>
+          <div class="stat-card">
+            <span class="label">XP Mult</span>
+            <span id="header-prestige-xp-mult" class="value">x1</span>
+          </div>
+        </div>
+        <div class="xp-wrap">
+          <div class="xp-text">
+            <span id="header-xp-label">0 / 100 XP</span>
+          </div>
+          <div class="header-footer-row">
+            <div class="xp-bar">
+              <div id="header-xp-fill" class="xp-fill"></div>
+            </div>
+            <button
+              id="header-daily-rewards-btn"
+              class="header-daily-rewards-btn"
+              type="button"
+              aria-label="Open daily rewards"
+              title="Daily Rewards"
+            >
+              <span class="header-daily-rewards-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M12 3.5l2.2 2.2 3-.6.6 3L20 10.3l-2.2 2.2.6 3-3 .6L12 18.5l-2.2-2.2-3 .6-.6-3L4 10.3l2.2-2.2-.6-3 3-.6z" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/>
+                  <path d="M9 10.8h6M12 7.8v6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="header-daily-rewards-label">Daily</span>
+              <span id="header-daily-rewards-badge" class="header-daily-rewards-badge hidden">1</span>
+            </button>
+            <button
+              id="header-notification-btn"
+              class="header-notification-btn"
+              type="button"
+              aria-label="Open notifications inbox"
+              title="Notifications"
+            >
+              <span class="header-notification-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false">
+                  <path d="M4 5.5h16v10.5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                  <path d="M4.5 6l7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span id="header-notification-badge" class="header-notification-badge hidden">0</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="app-layout">
+        <aside class="tab-nav sidebar-nav" aria-label="Game Tabs">
+          <button class="tab-btn active sidebar-tab-btn" data-tab="earn">Earn</button>
+          <button class="tab-btn sidebar-tab-btn" data-tab="shop">Shop / Chests</button>
+          <button class="tab-btn sidebar-tab-btn" data-tab="inventory">Inventory</button>
+          <button class="tab-btn sidebar-tab-btn" data-tab="collection">Collection</button>
+          <button class="tab-btn sidebar-tab-btn" data-tab="casino">Casino</button>
+          <button class="tab-btn sidebar-tab-btn" data-tab="upgrades">Upgrades</button>
+          <button class="tab-btn sidebar-tab-btn" data-tab="stats">Stats</button>
+          <button class="tab-btn sidebar-tab-btn" data-tab="completion">Completion</button>
+          <button class="tab-btn sidebar-tab-btn" data-tab="achievements">Achievements</button>
+          <button class="tab-btn sidebar-tab-btn" data-tab="settings">Settings</button>
+        </aside>
+
+        <main class="main-content">
+          <div class="tab-panels">
+            <section id="panel-earn" class="tab-panel active">
+              <div class="earn-subtabs" role="tablist" aria-label="Earn Views">
+                <button type="button" id="earn-view-clicker-btn" class="active" data-earn-view="clicker" aria-selected="true">Earn / Clicker</button>
+                <button type="button" id="earn-view-daily-missions-btn" data-earn-view="daily_missions" aria-selected="false">Daily Missions</button>
+              </div>
+
+              <div id="earn-view-clicker-panel" class="earn-subtab-panel active">
+                <div class="panel-title-row">
+                  <h2>Earn</h2>
+                  <span
+                    class="help-tip"
+                    role="button"
+                    tabindex="0"
+                    aria-label="Earn help"
+                    title="Earn uses click VB plus passive VB/s. Offline gains use your current offline multiplier and are capped at 8 hours."
+                  >?</span>
+                </div>
+                <div class="stat-grid">
+                  <div class="stat-card"><span class="label">V-Bucks Total</span><span id="earn-vb-total" class="value">0</span></div>
+                  <div class="stat-card"><span class="label">VB per Click</span><span id="earn-vb-per-click" class="value">0</span></div>
+                  <div class="stat-card"><span class="label">VB per Second</span><span id="earn-vb-per-second" class="value">0</span></div>
+                  <div class="stat-card"><span class="label">XP per Click</span><span id="earn-xp-per-click" class="value">1</span></div>
+                  <div class="stat-card"><span class="label">Net VB/min</span><span id="earn-net-vb-per-minute" class="value">0</span></div>
+                  <div class="stat-card"><span class="label">Clicks/min (live)</span><span id="earn-clicks-per-minute" class="value">0</span></div>
+                  <div class="stat-card"><span class="label">Offline Multiplier</span><span id="earn-offline-multiplier" class="value">70%</span></div>
+                </div>
+                <p class="inline-note">Offline cap: <span id="earn-offline-cap">8h</span></p>
+                <div id="earn-click-zone" class="earn-click-container earn-click-zone">
+                  <div class="earn-click-zone-inner">
+                    <img
+                      id="earn-vbuck-click"
+                      class="earn-vbuck-click"
+                      src="assets/ui/vbuck-img-2.o.png"
+                      alt="V-Bucks"
+                      draggable="false"
+                    >
+                    <div id="earn-floating-layer" class="earn-floating-layer"></div>
+                    <div id="earn-particle-layer" class="earn-particle-layer"></div>
+                  </div>
+                </div>
+                <details id="economy-debug-panel" class="economy-debug hidden">
+                  <summary>Economy Debug</summary>
+                  <div class="debug-grid">
+                    <div class="save-status-row"><span>lastSeenAt</span><strong id="debug-last-seen">-</strong></div>
+                    <div class="save-status-row"><span>lastTickAt</span><strong id="debug-last-tick">-</strong></div>
+                    <div class="save-status-row"><span>pendingOfflineVB</span><strong id="debug-pending-offline-vb">0</strong></div>
+                    <div class="save-status-row"><span>offline_seconds preview</span><strong id="debug-offline-seconds-preview">0</strong></div>
+                    <div class="save-status-row"><span>invariants</span><strong id="debug-invariants-status">OK</strong></div>
+                  </div>
+                </details>
+              </div>
+
+              <div id="earn-view-daily-missions-panel" class="earn-subtab-panel">
+                <div class="earn-missions-title-row">
+                  <div>
+                    <h2>Daily Missions</h2>
+                    <p class="card-meta">Four live missions reset daily at the canonical noon boundary. Finish them before the next rollover to claim the V-Bucks.</p>
+                  </div>
+                </div>
+                <div class="earn-daily-missions-meta">
+                  <div class="stat-card earn-daily-missions-meta-card">
+                    <span class="label">Next Reset</span>
+                    <span id="earn-daily-missions-reset" class="value">00:00:00</span>
+                  </div>
+                  <div class="stat-card earn-daily-missions-meta-card">
+                    <span class="label">Claimable</span>
+                    <span id="earn-daily-missions-claimable" class="value">0 / 4</span>
+                  </div>
+                  <div class="stat-card earn-daily-missions-meta-card">
+                    <span class="label">Completed</span>
+                    <span id="earn-daily-missions-completed" class="value">0 / 4</span>
+                  </div>
+                  <div class="stat-card earn-daily-missions-meta-card">
+                    <span class="label">Day Key</span>
+                    <span id="earn-daily-missions-day-key" class="value">-</span>
+                  </div>
+                </div>
+                <div id="earn-daily-missions-summary" class="earn-daily-missions-summary card-meta"></div>
+                <div id="earn-daily-missions-list" class="earn-daily-missions-list"></div>
+              </div>
+            </section>
+
+            <section id="panel-shop" class="tab-panel">
+              <div id="shop-items" class="card-list"></div>
+            </section>
+
+            <section id="panel-inventory" class="tab-panel">
+          <div class="panel-title-row">
+            <h2>Inventory</h2>
+            <span
+              class="help-tip"
+              role="button"
+              tabindex="0"
+              aria-label="Inventory help"
+              title="Sell gives 0.75x VB. Convert gives 1.0x Chips. Sold or converted weapons are removed from inventory permanently."
+            >?</span>
+          </div>
+          <div class="inventory-summary-bar">
+            <div class="stat-card inventory-summary-card">
+              <span class="label">Total Inventory Value</span>
+              <span id="inventory-total-value" class="value">0</span>
+            </div>
+            <div class="stat-card inventory-summary-card">
+              <span class="label">Total Weapons in Inventory</span>
+              <span id="inventory-total-items" class="value">0</span>
+            </div>
+          </div>
+
+          <div class="inventory-toolbar">
+            <div class="inventory-controls">
+              <label>
+                Sort
+                <select id="inventory-sort">
+                  <option value="rarity">Rarity</option>
+                  <option value="value">Value</option>
+                  <option value="name">Name</option>
+                </select>
+              </label>
+              <button id="inventory-direction-btn">Ascending</button>
+              <label class="inventory-search-label">
+                Search
+                <input id="inventory-search" type="search" placeholder="Search weapon name">
+              </label>
+              <label class="inventory-threshold-label">
+                Sell All Under (VB)
+                <input id="inventory-bulk-threshold" type="number" min="0" step="0.01" value="0">
+              </label>
+              <button id="inventory-bulk-below-btn" class="danger">Sell All Under</button>
+            </div>
+
+            <div class="inventory-secondary-controls">
+              <label class="inventory-multi-toggle">
+                <input id="inventory-multi-toggle" type="checkbox">
+                Multi-select
+              </label>
+              <div class="inventory-view-toggle" role="group" aria-label="Inventory view mode">
+                <button id="inventory-view-normal-btn" type="button" class="active">Normal View</button>
+                <button id="inventory-view-compact-btn" type="button">Compact View</button>
+              </div>
+              <label class="inventory-rarity-control">
+                Sell by Rarity
+                <select id="inventory-bulk-rarity">
+                  <option value="common">Common</option>
+                  <option value="uncommon">Uncommon</option>
+                  <option value="rare">Rare</option>
+                  <option value="epic">Epic</option>
+                  <option value="legendary">Legendary</option>
+                  <option value="mythic">Mythic</option>
+                </select>
+              </label>
+              <button id="inventory-bulk-rarity-btn" class="danger">Sell All Common</button>
+              <p id="inventory-bulk-summary" class="card-meta">No bulk action yet.</p>
+            </div>
+          </div>
+
+          <div id="inventory-selection-actions" class="inventory-selection-actions">
+            <button id="inventory-select-all-page-btn">Select All on Page</button>
+            <button id="inventory-clear-selection-btn">Clear Selection</button>
+          </div>
+
+          <div id="inventory-selected-summary" class="inventory-selected-summary">
+            <div class="save-status-row"><span>Selected Count</span><strong id="inventory-selected-count">0</strong></div>
+            <div class="save-status-row"><span>Selected Base Value</span><strong id="inventory-selected-base">0 VB</strong></div>
+            <div class="save-status-row"><span>Selected Sell Value</span><strong id="inventory-selected-sell">0 VB</strong></div>
+            <div class="save-status-row"><span>Selected Chips Value</span><strong id="inventory-selected-chips">0 Chips</strong></div>
+          </div>
+
+          <div id="inventory-compact-detail" class="inventory-compact-detail hidden"></div>
+
+          <div id="inventory-empty" class="inventory-empty hidden">
+            Buy chests in the Shop tab, open them, then manage your weapons here.
+          </div>
+
+          <div id="inventory-list" class="inventory-list"></div>
+          <div class="inventory-pagination">
+            <button id="inventory-prev-btn">Previous</button>
+            <span id="inventory-page-label">Page 1 / 1</span>
+            <button id="inventory-next-btn">Next</button>
+            <label>
+              Jump to page
+              <input id="inventory-jump-input" type="number" min="1" step="1" value="1">
+            </label>
+            <button id="inventory-jump-btn">Go</button>
+          </div>
+            </section>
+
+            <section id="panel-casino" class="tab-panel">
+          <div class="panel-title-row casino-header-row">
+            <div class="casino-banner-wrap">
+              <img
+                id="casinoBanner"
+                class="casino-banner-img"
+                src="/UI-banner Images/casino-bannerui.png"
+                alt="Casino"
+                draggable="false"
+              >
+            </div>
+            <span
+              class="help-tip"
+              role="button"
+              tabindex="0"
+              aria-label="Casino help"
+              title="Coinflip pays 1.95238x at 52.5 percent win chance and winning flips grant 100 to 200 XP. Slots use weighted symbols and fixed payouts, and winning spins grant 200 to 350 XP. Jackpot odds are proportional to stake, and winning jackpots grant 5000 to 10000 XP."
+            >?</span>
+          </div>
+          <div class="casino-shell">
+            <div class="casino-main">
+              <section class="casino-header-card">
+                <div class="stat-grid">
+                  <div class="stat-card"><span class="label">Chips</span><span id="casino-chips" class="value">0</span></div>
+                  <div class="stat-card"><span class="label">Max Bet</span><span id="casino-max-bet" class="value">0</span></div>
+                  <div class="stat-card"><span class="label">Last Result</span><span id="casino-last-result" class="value">-</span></div>
+                </div>
+                <div class="casino-header-actions">
+                  <button id="casino-convert-selected-btn" class="primary" title="Open the live inventory converter.">
+                    Convert Selected Weapons to Chips
+                  </button>
+                  <span id="casino-convert-selected-meta" class="card-meta">0 available</span>
+                </div>
+                <section class="casino-exchange-panel">
+                  <div class="casino-exchange-head">
+                    <h3>Currency Exchange</h3>
+                    <span class="card-meta">Rate: 1 VB = 1 Chip</span>
+                  </div>
+                  <div class="casino-exchange-balances">
+                    <div class="save-status-row"><span>V-Bucks</span><strong id="casino-exchange-vb-balance">0</strong></div>
+                    <div class="save-status-row"><span>Current Chips</span><strong id="casino-exchange-chips-balance">0</strong></div>
+                    <div class="save-status-row"><span>Locked Purchased Chips</span><strong id="casino-exchange-locked-chips">0</strong></div>
+                    <div class="save-status-row"><span>Cashoutable Chips</span><strong id="casino-exchange-cashoutable-chips">0</strong></div>
+                  </div>
+                  <div class="casino-exchange-tool-grid">
+                    <section class="casino-exchange-tool-card">
+                      <div class="casino-exchange-subhead">
+                        <h4>VB to Chips</h4>
+                        <span class="card-meta">Rate: 1 VB = 1 Chip</span>
+                      </div>
+                      <div class="casino-exchange-controls">
+                        <label for="casino-vb-convert-input">Convert VB to Chips</label>
+                        <input id="casino-vb-convert-input" type="number" min="0" step="0.01" value="">
+                        <div class="casino-exchange-buttons">
+                          <button id="casino-vb-convert-btn" class="primary">Convert</button>
+                          <button id="casino-vb-max-btn">Max</button>
+                          <button id="casino-vb-half-btn">Half</button>
+                        </div>
+                      </div>
+                      <p id="casino-vb-convert-preview" class="card-meta">You will receive: 0 Chips</p>
+                    </section>
+
+                    <section class="casino-exchange-tool-card casino-cashout-card">
+                      <div class="casino-exchange-subhead">
+                        <h4>Chips Cashout</h4>
+                        <span class="card-meta">Rate: 1 Chip = 1 VB</span>
+                      </div>
+                      <div class="casino-exchange-controls">
+                        <label for="casino-chips-cashout-input">Cash Out Chips</label>
+                        <input id="casino-chips-cashout-input" type="number" min="0" step="0.01" value="">
+                        <div class="casino-exchange-buttons">
+                          <button id="casino-chips-cashout-btn" class="primary">Cash Out</button>
+                          <button id="casino-chips-cashout-max-btn">Max</button>
+                        </div>
+                      </div>
+                      <p id="casino-chips-cashout-preview" class="card-meta">Cashout Preview: 0 VB</p>
+                      <p id="casino-chips-cashout-help" class="card-meta">Purchased chips must be unlocked by winning chips before they can be cashed out.</p>
+                    </section>
+                  </div>
+                </section>
+                <p class="casino-xp-only-note">Casino win XP: Coinflip 100-200, Slots 200-350, Jackpot 5000-10000.</p>
+              </section>
+
+              <section class="casino-game-tabs">
+                <button id="casino-tab-coinflip" class="casino-game-card active" data-game="coinflip" data-casino-tab="coinflip">
+                  <img class="casino-game-icon" alt="Coinflip">
+                  <div class="casino-game-name">Coinflip</div>
+                  <div class="casino-game-desc">52.5% chance at 1.95238x payout.</div>
+                </button>
+                <button id="casino-tab-slots" class="casino-game-card" data-game="slots" data-casino-tab="slots">
+                  <img class="casino-game-icon" alt="Slots">
+                  <div class="casino-game-name">Slots</div>
+                  <div class="casino-game-desc">Spin weighted symbols for big multipliers.</div>
+                </button>
+                <button id="casino-tab-jackpot" class="casino-game-card" data-game="jackpot" data-casino-tab="jackpot">
+                  <img class="casino-game-icon" alt="Jackpot">
+                  <div class="casino-game-name">Jackpot</div>
+                  <div class="casino-game-desc">Proportional odds in a shared pot.</div>
+                </button>
+              </section>
+
+              <section id="casino-panel-coinflip" class="casino-game-panel active">
+                <div class="casino-coinflip-layout coinflip-panel">
+                  <div class="coinflip-visual">
+                    <img
+                      id="coinflipImg"
+                      class="coinflip-img"
+                      src="/assets/casino/heads-coinflip.png"
+                      alt="Coin"
+                      draggable="false"
+                    >
+                    <p class="card-meta">House edge: <strong>-2.5%</strong> | Payout: <strong>1.95238x</strong></p>
+                  </div>
+                  <div class="casino-coinflip-controls">
+                    <label for="casino-coinflip-bet">Bet</label>
+                    <input id="casino-coinflip-bet" type="number" min="1" step="1" value="100">
+                    <div class="casino-choice-row">
+                      <button id="casino-coinflip-heads-btn" class="coin-choice-btn coin-choice-heads">Heads</button>
+                      <button id="casino-coinflip-tails-btn" class="coin-choice-btn coin-choice-tails">Tails</button>
+                    </div>
+                    <button id="casino-coinflip-play-btn" class="primary">Play Coinflip</button>
+                    <button id="casino-coinflip-auto-btn" class="casino-coinflip-auto-btn">Auto Coin Flip</button>
+                    <div class="casino-result-grid">
+                      <div class="save-status-row"><span>Last Result</span><strong id="casino-coinflip-last-result">-</strong></div>
+                      <div class="save-status-row"><span>Streak</span><strong id="casino-coinflip-streak">0</strong></div>
+                      <div class="save-status-row"><span>Last Bet</span><strong id="casino-coinflip-last-bet">0</strong></div>
+                      <div class="save-status-row"><span>Current Session Profit</span><strong id="casino-coinflip-session-profit" class="casino-session-profit-value">0 Chips</strong></div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <section id="casino-panel-slots" class="casino-game-panel">
+                <div class="casino-slots-controls">
+                  <label for="casino-slots-bet">Bet</label>
+                  <input id="casino-slots-bet" type="number" min="1" step="1" value="50">
+                  <button id="casino-slots-max-btn">Max</button>
+                  <button id="casino-slots-spin-btn" class="primary">Spin</button>
+                  <button id="casino-slots-auto-btn">Auto-spin</button>
+                  <button id="casino-slots-stop-btn" class="danger">Stop</button>
+                </div>
+                <div class="casino-reels">
+                  <div id="casino-reel-1" class="casino-reel">❓</div>
+                  <div id="casino-reel-2" class="casino-reel">❓</div>
+                  <div id="casino-reel-3" class="casino-reel">❓</div>
+                </div>
+                <div class="casino-result-grid">
+                  <div class="save-status-row"><span>Last Symbol</span><strong id="casino-slots-last-symbol">-</strong></div>
+                  <div class="save-status-row"><span>Last Win</span><strong id="casino-slots-last-win">0</strong></div>
+                  <div class="save-status-row"><span>Current Session Profit</span><strong id="casino-slots-session-profit" class="casino-session-profit-value">0 Chips</strong></div>
+                  <div class="save-status-row"><span>RTP target</span><strong>109.49%</strong></div>
+                </div>
+                <button id="casino-slots-table-toggle">Show Payout Table</button>
+                <div id="casino-slots-table" class="casino-slots-table hidden"></div>
+              </section>
+
+              <section id="casino-panel-jackpot" class="casino-game-panel">
+                <div id="casino-jackpot-lock" class="casino-jackpot-lock hidden">Unlocks at Level 12</div>
+                <div class="casino-jackpot-toolbar">
+                  <div class="jackpot-record-badge">Jackpot Record: <strong id="casino-jackpot-record">0W - 0L</strong></div>
+                  <div class="jackpot-pot-total">Total Pool: <span id="jackpotPotValue">0</span> VB</div>
+                </div>
+                <div class="casino-jackpot-controls">
+                  <button id="casino-jackpot-open-bet-btn" class="primary">Bet Weapons</button>
+                  <button id="casino-jackpot-continue-btn">Continue to Jackpot</button>
+                  <button id="casino-jackpot-spin-btn" class="spin-jackpot-btn">Spin Wheel</button>
+                  <button id="casino-jackpot-skip-btn">Skip</button>
+                  <button id="casino-jackpot-reset-btn" class="danger">Reset Round</button>
+                </div>
+                <p id="casino-jackpot-round-state" class="card-meta">Bet 1 to 50 Rare+ weapons to start the round.</p>
+                <div class="jackpot-wheel-shell">
+                  <div class="jackpot-wheel-header">
+                    <div class="jackpot-title">Weapon Jackpot</div>
+                    <div class="jackpot-pot-total">5 Participants • 4 Bots • Value-Based Odds</div>
+                  </div>
+
+                  <div class="jackpot-wheel-stage">
+                    <div class="jackpot-pointer"></div>
+                    <div id="jackpotWheelContainer" class="jackpot-wheel-spin-layer">
+                      <canvas id="jackpotWheelCanvas" class="jackpot-wheel-canvas" width="900" height="900"></canvas>
+                    </div>
+                  </div>
+                </div>
+                <div class="casino-jackpot-review-layout">
+                  <section class="casino-jackpot-review-card">
+                    <div class="casino-jackpot-review-head">
+                      <h3>Player Bet</h3>
+                      <span class="card-meta">Rare+ weapons only</span>
+                    </div>
+                    <div id="casino-jackpot-player-summary" class="casino-jackpot-player-summary"></div>
+                  </section>
+                  <section class="casino-jackpot-review-card">
+                    <div class="casino-jackpot-review-head">
+                      <h3>Participants</h3>
+                      <span class="card-meta">Player + 4 bots</span>
+                    </div>
+                    <div id="casino-jackpot-participants" class="casino-jackpot-participants"></div>
+                  </section>
+                </div>
+                <section class="casino-jackpot-review-card casino-jackpot-pool-card">
+                  <div class="casino-jackpot-review-head">
+                    <h3>Jackpot Pool</h3>
+                    <span id="casino-jackpot-pool-meta" class="card-meta">0 weapon(s)</span>
+                  </div>
+                  <div id="casino-jackpot-pool-grid" class="casino-jackpot-pool-grid"></div>
+                </section>
+                <div class="casino-result-grid">
+                  <div class="save-status-row"><span>Last Winner</span><strong id="casino-jackpot-last-winner">-</strong></div>
+                  <div class="save-status-row"><span>Last Pool Value</span><strong id="casino-jackpot-total-pot">0 VB</strong></div>
+                  <div class="save-status-row"><span>Last Player Net</span><strong id="casino-jackpot-player-net">0 VB</strong></div>
+                </div>
+
+                <div id="jackpot-bet-modal" class="jackpot-bet-modal hidden">
+                  <div class="jackpot-bet-dialog">
+                    <div class="jackpot-bet-dialog-head">
+                      <div>
+                        <h3>Select Jackpot Weapons</h3>
+                        <p class="card-meta">Choose 1 to 50 Rare, Epic, Legendary, or Mythic weapons from your inventory.</p>
+                      </div>
+                      <button id="jackpot-bet-cancel-btn" type="button" class="jackpot-bet-close-btn" aria-label="Close jackpot bet picker">&times;</button>
+                    </div>
+                    <div class="jackpot-bet-summary">
+                      <strong id="jackpot-bet-selected-count">0 selected</strong>
+                      <span id="jackpot-bet-selected-value" class="card-meta">0 VB</span>
+                    </div>
+                    <p id="jackpot-bet-empty" class="card-meta hidden">No eligible Rare+ weapons are currently available in inventory.</p>
+                    <div id="jackpot-bet-grid" class="jackpot-bet-grid"></div>
+                    <div class="jackpot-bet-actions">
+                      <button id="jackpot-bet-confirm-btn" type="button" class="primary">Confirm Bet</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="casino-convert-modal" class="casino-convert-modal hidden">
+                  <div class="casino-convert-dialog">
+                    <div class="casino-convert-dialog-head">
+                      <div>
+                        <h3>Convert Weapons to Chips</h3>
+                        <p class="card-meta">Select one or more live inventory weapons to trade for chips at their real chip conversion value.</p>
+                      </div>
+                      <button id="casino-convert-close-btn" type="button" class="casino-convert-close-btn" aria-label="Close weapon conversion picker">&times;</button>
+                    </div>
+                    <div class="casino-convert-toolbar">
+                      <label class="casino-convert-search">
+                        <span>Search Inventory</span>
+                        <input id="casino-convert-search" type="search" placeholder="Search weapon name">
+                      </label>
+                      <label class="casino-convert-sort">
+                        <span>Sort By</span>
+                        <select id="casino-convert-sort">
+                          <option value="value_desc">Highest Value</option>
+                          <option value="value_asc">Lowest Value</option>
+                          <option value="rarity_desc">Highest Rarity</option>
+                          <option value="name_asc">Name A-Z</option>
+                        </select>
+                      </label>
+                      <div class="casino-convert-toolbar-actions">
+                        <button id="casino-convert-select-all-btn" type="button">Select All Visible</button>
+                        <button id="casino-convert-clear-btn" type="button">Clear Selection</button>
+                      </div>
+                    </div>
+                    <div class="casino-convert-summary">
+                      <strong id="casino-convert-selected-count">0 selected</strong>
+                      <span id="casino-convert-selected-total" class="card-meta">0 Chips</span>
+                      <span id="casino-convert-results-meta" class="card-meta">0 results</span>
+                    </div>
+                    <p id="casino-convert-empty" class="card-meta hidden">No weapons available to convert.</p>
+                    <div id="casino-convert-grid" class="casino-convert-grid"></div>
+                    <div class="casino-convert-pager">
+                      <button id="casino-convert-prev-btn" type="button">Previous</button>
+                      <span id="casino-convert-page-label" class="card-meta">Page 1 / 1</span>
+                      <button id="casino-convert-next-btn" type="button">Next</button>
+                    </div>
+                    <div class="casino-convert-actions">
+                      <button id="casino-convert-cancel-btn" type="button">Cancel</button>
+                      <button id="casino-convert-confirm-btn" type="button" class="primary">Trade / Convert</button>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <div class="casino-pack-row">
+                <button data-pack="small" class="chip-pack-btn">Buy Small Chip Pack</button>
+                <button data-pack="medium" class="chip-pack-btn">Buy Medium Chip Pack</button>
+                <button data-pack="large" class="chip-pack-btn">Buy Large Chip Pack</button>
+              </div>
+            </div>
+
+            <aside class="casino-log-card">
+              <h3>Casino Log</h3>
+              <div id="casino-log-list" class="casino-log-list"></div>
+            </aside>
+          </div>
+            </section>
+
+            <section id="panel-upgrades" class="tab-panel">
+          <h2>Upgrades</h2>
+          <div id="upgrade-items" class="card-list"></div>
+          <section class="prestige-panel">
+            <h3>Prestige</h3>
+            <div class="prestige-grid">
+              <div class="stat-card"><span class="label">Current Level</span><span id="prestige-current-level" class="value">1</span></div>
+              <div class="stat-card"><span class="label">Prestige Count</span><span id="prestige-count" class="value">0</span></div>
+              <div class="stat-card"><span class="label">Prestige Points</span><span id="prestige-points" class="value">0</span></div>
+              <div class="stat-card"><span class="label">Points on Prestige</span><span id="prestige-points-gain" class="value">0</span></div>
+              <div class="stat-card"><span class="label">XP Multiplier</span><span id="prestige-xp-mult" class="value">x1</span></div>
+              <div class="stat-card"><span class="label">After Prestige</span><span id="prestige-next-xp-mult" class="value">x1.1</span></div>
+            </div>
+            <div class="prestige-summary">
+              <p id="prestige-status-line" class="card-meta">Reach level 40 to unlock prestige.</p>
+              <p class="card-meta"><strong>Milestones are automatic:</strong> reaching milestone levels grants prestige points, +10% prestige XP mult, and unlocks a new prestige chest tier.</p>
+              <p class="card-meta"><strong>No reset:</strong> level, upgrades, currencies, and inventory continue normally up to level 40.</p>
+            </div>
+            <button id="prestige-btn">View Milestones</button>
+          </section>
+            </section>
+
+            <section id="panel-collection" class="tab-panel">
+          <h2>Collection</h2>
+          <div id="collection-items" class="card-list"></div>
+            </section>
+
+            <section id="panel-settings" class="tab-panel">
+              <div class="settings-page">
+                <div class="settings-page-header">
+                  <div>
+                    <h2>Settings</h2>
+                    <p class="card-meta">Manage saves, automation, audio, and game preferences from one stable dashboard.</p>
+                  </div>
+                </div>
+
+                <div class="settings-subtabs" role="tablist" aria-label="Settings Views">
+                  <button
+                    type="button"
+                    id="settings-view-general-btn"
+                    class="active"
+                    data-settings-view="general"
+                    aria-selected="true"
+                  >General</button>
+                  <button
+                    type="button"
+                    id="settings-view-definitions-btn"
+                    data-settings-view="definitions"
+                    aria-selected="false"
+                  >Definitions</button>
+                </div>
+
+                <div id="settings-view-general-panel" class="settings-subtab-panel active">
+                  <div class="settings-grid">
+                    <section class="settings-card settings-save-management-card">
+                      <div class="settings-card-header-row">
+                        <div>
+                          <h3>Save Management</h3>
+                          <p class="card-meta">Load, create, and save the active slot without leaving the game.</p>
+                        </div>
+                        <span id="settings-active-slot-label" class="card-meta">Active save: -</span>
+                      </div>
+                      <div class="settings-actions settings-save-primary-actions">
+                        <button id="settings-open-load-game-btn">Load Game</button>
+                        <button id="settings-open-new-game-btn">New Game</button>
+                      </div>
+                      <div class="settings-save-controls-row">
+                        <label class="toggle-row settings-inline-toggle">
+                          <span>Auto Save Every 5 Minutes</span>
+                          <input id="setting-autoSaveEnabled" type="checkbox">
+                        </label>
+                        <button id="settings-save-game-btn" class="primary">Save Game</button>
+                      </div>
+                      <div class="debug-grid settings-save-meta-grid">
+                        <div class="save-status-row"><span>Save Name</span><strong id="settings-data-save-name">-</strong></div>
+                        <div class="save-status-row"><span>Difficulty</span><strong id="settings-data-difficulty">-</strong></div>
+                        <div class="save-status-row"><span>Save Version</span><strong id="settings-data-version">-</strong></div>
+                        <div class="save-status-row"><span>Last Saved</span><strong id="settings-data-last-saved">-</strong></div>
+                        <div class="save-status-row"><span>Last Auto Save</span><strong id="settings-data-last-autosaved">-</strong></div>
+                        <div class="save-status-row"><span>Playtime</span><strong id="settings-data-playtime">00:00:00</strong></div>
+                      </div>
+                      <div id="settings-save-manager-panel" class="settings-save-manager-panel hidden"></div>
+                    </section>
+
+                    <section class="settings-card settings-automation-card">
+                      <div>
+                        <h3>Automation</h3>
+                        <p class="card-meta">Tune auto-sell and auto-open behavior without squeezing controls into narrow rows.</p>
+                      </div>
+                      <div class="settings-list">
+                        <label class="toggle-row"><span>Auto Sell Enabled</span><input id="setting-autoSellEnabled" type="checkbox"></label>
+                        <label class="toggle-row"><span>Auto Sell Threshold (VB)</span><input id="setting-autoSellThreshold" type="number" min="0" step="0.01"></label>
+                      </div>
+                      <div class="settings-actions">
+                        <button id="settings-auto-sell-apply-btn">Apply Now</button>
+                      </div>
+                      <p id="settings-auto-sell-preview" class="card-meta">Would sell: 0 items for ~0 VB</p>
+                      <hr class="settings-separator">
+                      <div class="settings-list">
+                        <label class="toggle-row"><span>Auto Open Enabled</span><input id="setting-autoOpenEnabled" type="checkbox"></label>
+                        <label class="toggle-row">
+                          <span>Auto Open Chest Type</span>
+                          <select id="setting-autoOpenChestId">
+                            <option value="standard">Standard</option>
+                            <option value="rare">Rare</option>
+                            <option value="freezer">Freezer</option>
+                            <option value="henchmen">Henchmen</option>
+                            <option value="block">Block</option>
+                            <option value="prestige">Prestige</option>
+                          </select>
+                        </label>
+                        <label class="toggle-row">
+                          <span>Auto Open Interval <strong id="setting-auto-open-interval-label">1.2s</strong></span>
+                          <input id="setting-autoOpenInterval" type="range" min="200" max="5000" step="100">
+                        </label>
+                      </div>
+                      <div class="settings-actions">
+                        <button id="settings-auto-open-toggle-btn">Start Auto Open</button>
+                      </div>
+                      <p id="settings-auto-open-status" class="card-meta">Auto open is disabled.</p>
+                    </section>
+
+                    <section class="settings-card settings-audio-card">
+                      <div>
+                        <h3>Audio</h3>
+                        <p class="card-meta">Adjust sound playback without collapsing the slider and toggle onto each other.</p>
+                      </div>
+                      <div class="settings-list">
+                        <label class="toggle-row"><span>Sound</span><input id="setting-sound" type="checkbox"></label>
+                        <label class="toggle-row">
+                          <span>Sound Volume <strong id="setting-sound-volume-label">60%</strong></span>
+                          <input id="setting-soundVolume" type="range" min="0" max="1" step="0.01">
+                        </label>
+                      </div>
+                      <div class="settings-actions">
+                        <button id="settings-test-sound-btn">Test Sound</button>
+                      </div>
+                    </section>
+
+                    <section class="settings-card settings-visual-card">
+                      <div>
+                        <h3>Visual</h3>
+                        <p class="card-meta">Control animation and debug visibility with cleaner label alignment.</p>
+                      </div>
+                      <div class="settings-list">
+                        <label class="toggle-row"><span>Animations</span><input id="setting-animations" type="checkbox"></label>
+                        <label class="toggle-row"><span>Reduce Motion</span><input id="setting-reduceMotion" type="checkbox"></label>
+                        <label class="toggle-row"><span>Show Economy Debug Panel</span><input id="setting-showEconomyDebug" type="checkbox"></label>
+                        <label class="toggle-row"><span>Show Developer QA Panel</span><input id="setting-showDeveloperQA" type="checkbox"></label>
+                      </div>
+                    </section>
+
+                    <section class="settings-card settings-maintenance-card">
+                      <div>
+                        <h3>Maintenance</h3>
+                        <p class="card-meta">Restore the latest backup of the current save or reset local progress intentionally.</p>
+                      </div>
+                      <div class="settings-actions">
+                        <button id="settings-restore-backup-btn">Restore Backup</button>
+                        <button id="settings-reset-btn" class="danger">Reset Game</button>
+                      </div>
+                    </section>
+                  </div>
+
+                  <section id="settings-developer-qa-panel" class="settings-card settings-card-full hidden">
+                    <h3>Developer QA</h3>
+                    <p class="card-meta">Internal validation tools for balance and system checks.</p>
+                    <div class="settings-actions settings-qa-actions">
+                      <button id="settings-qa-give-vb-btn">Give 1,000,000 VB</button>
+                      <button id="settings-qa-give-chips-btn">Give 1,000,000 Chips</button>
+                      <button id="settings-qa-give-chests-btn">Give 10 of Each Chest</button>
+                      <button id="settings-qa-open-50-standard-btn">Open 50 Standard Chests Quickly</button>
+                      <button id="settings-qa-sim-offline-btn">Simulate 8h Offline</button>
+                      <button id="settings-qa-sim-slots-btn">Sim 100k Slots</button>
+                    </div>
+                  </section>
+                </div>
+
+                <div id="settings-view-definitions-panel" class="settings-subtab-panel">
+                  <section class="settings-card settings-card-full settings-definitions-card">
+                    <div class="settings-card-header-row">
+                      <div>
+                        <h3>Definitions</h3>
+                        <p class="card-meta">Every highlighted gameplay term lives here in one reference view. Terms still stay colorful across the game, but definitions no longer pop up inline.</p>
+                      </div>
+                    </div>
+                    <div id="settings-definitions-list" class="settings-definitions-list"></div>
+                  </section>
+                </div>
+              </div>
+            </section>
+
+            <section id="panel-stats" class="tab-panel">
+          <h2>Stats</h2>
+          <div id="stats-items" class="card-list"></div>
+            </section>
+
+            <section id="panel-completion" class="tab-panel">
+          <h2>Completion</h2>
+          <div id="completion-items" class="card-list"></div>
+            </section>
+
+            <section id="panel-achievements" class="tab-panel">
+          <h2>Achievements</h2>
+          <div id="achievement-items" class="card-list"></div>
+            </section>
+          </div>
+        </main>
+      </div>
+    </section>
+  </div>
+
+  <div id="notification-stack" class="notification-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <div id="notification-inbox-panel" class="notification-inbox-panel hidden" aria-hidden="true">
+    <div id="notification-inbox-backdrop" class="notification-inbox-backdrop"></div>
+    <section class="notification-inbox-dialog" role="dialog" aria-modal="true" aria-labelledby="notification-inbox-title">
+      <header class="notification-inbox-header">
+        <div>
+          <h3 id="notification-inbox-title">Notifications</h3>
+          <p class="card-meta">Recent notification history</p>
+        </div>
+        <button id="notification-inbox-close-btn" class="notification-inbox-close-btn" type="button" aria-label="Close notifications inbox">×</button>
+      </header>
+      <div class="notification-inbox-actions">
+        <button id="notification-inbox-read-btn" type="button">Mark All Read</button>
+        <button id="notification-inbox-clear-btn" type="button" class="danger">Clear Inbox</button>
+      </div>
+      <div id="notification-inbox-empty" class="notification-inbox-empty hidden">No notifications yet.</div>
+      <div id="notification-inbox-list" class="notification-inbox-list"></div>
+    </section>
+  </div>
+
+  <div id="daily-rewards-overlay" class="daily-rewards-overlay hidden" aria-hidden="true">
+    <div id="daily-rewards-backdrop" class="daily-rewards-backdrop"></div>
+    <section class="daily-rewards-dialog" role="dialog" aria-modal="true" aria-labelledby="daily-rewards-title">
+      <header class="daily-rewards-header">
+        <div>
+          <h3 id="daily-rewards-title">Daily Rewards</h3>
+          <p id="daily-rewards-theme" class="card-meta">Mixed rewards track</p>
+        </div>
+        <button id="daily-rewards-close-btn" class="daily-rewards-close-btn" type="button" aria-label="Close daily rewards">X</button>
+      </header>
+      <div class="daily-rewards-meta">
+        <div class="save-status-row"><span>Next Reset</span><strong id="daily-rewards-timer">00:00:00</strong></div>
+        <div class="save-status-row"><span>Streak Status</span><strong id="daily-rewards-streak">Perfect streak active</strong></div>
+      </div>
+      <div id="daily-rewards-track" class="daily-rewards-track"></div>
+      <div class="daily-rewards-footer">
+        <p id="daily-rewards-footer-copy" class="card-meta">Claim your daily reward before the next reset.</p>
+        <button id="daily-rewards-claim-btn" class="primary" type="button">Claim Reward</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="completion-retirement-overlay" class="completion-retirement-overlay hidden" aria-hidden="true">
+    <div id="completion-retirement-whitewash" class="completion-retirement-whitewash"></div>
+    <section id="completion-retirement-countdown-panel" class="completion-retirement-countdown-panel" aria-live="assertive">
+      <span class="completion-retirement-countdown-label">Retirement Countdown</span>
+      <strong id="completion-retirement-countdown" class="completion-retirement-countdown-value">10</strong>
+    </section>
+    <section id="completion-retirement-final-screen" class="completion-retirement-final-screen hidden" aria-live="assertive">
+      <p id="completion-retirement-message" class="completion-retirement-message">Congratulations, you became the richest member in FNCC so you are now retired… 😊</p>
+      <button id="completion-retirement-new-game-btn" type="button" class="primary">Create New Game</button>
+    </section>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h3 id="modal-title"></h3>
+      <p id="modal-message" class="card-message"></p>
+      <div id="modal-details" class="modal-details hidden"></div>
+      <p id="modal-error-list" class="modal-error-list hidden"></p>
+      <label id="modal-checkbox-row" class="toggle-row hidden">
+        <span id="modal-checkbox-label"></span>
+        <input id="modal-checkbox" type="checkbox">
+      </label>
+      <textarea id="modal-input" rows="8"></textarea>
+      <div class="modal-actions">
+        <button id="modal-cancel-btn">Cancel</button>
+        <button id="modal-confirm-btn" class="primary">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="chest-open-overlay" class="chest-open-overlay hidden">
+    <div class="chest-open-panel" role="dialog" aria-modal="true" aria-label="Chest Opening">
+      <div id="chest-opening-stage" class="chest-opening-stage">
+        <div class="chest-opening-topbar">
+          <h3 id="chest-opening-title">Chest Opening</h3>
+        </div>
+        <p id="chest-opening-name" class="card-meta chest-opening-name">Chest</p>
+        <div class="chest-opening-visuals">
+          <div id="chest-glow" class="chest-glow"></div>
+          <div id="chest-piece-layer" class="chest-piece-layer">
+            <img id="chest-piece-1" class="chest-piece chest-piece-1" src="/All Chest IMG PNGs/standard-chest2.0.png" alt="" draggable="false">
+            <img id="chest-piece-2" class="chest-piece chest-piece-2" src="/All Chest IMG PNGs/standard-chest2.0.png" alt="" draggable="false">
+            <img id="chest-piece-3" class="chest-piece chest-piece-3" src="/All Chest IMG PNGs/standard-chest2.0.png" alt="" draggable="false">
+            <img id="chest-piece-4" class="chest-piece chest-piece-4" src="/All Chest IMG PNGs/standard-chest2.0.png" alt="" draggable="false">
+            <img id="chest-piece-5" class="chest-piece chest-piece-5" src="/All Chest IMG PNGs/standard-chest2.0.png" alt="" draggable="false">
+          </div>
+          <div id="chest-crack-overlay" class="chest-crack-overlay"></div>
+        </div>
+        <button id="single-chest-open-btn" class="single-chest-open-btn hidden" type="button">Open Chest</button>
+      </div>
+      <div id="chest-reveal-stage" class="chest-reveal-stage hidden">
+        <h3>Weapon Revealed</h3>
+        <img id="reveal-weapon-icon" class="reveal-weapon-icon" src="/assets/ui/vbuck-img-2.o.png" alt="Weapon">
+        <strong id="reveal-weapon-name">Weapon</strong>
+        <span id="reveal-weapon-rarity" class="rarity-badge rarity-common">Common</span>
+        <p class="card-meta">Base Value: <strong id="reveal-weapon-value">0 VB</strong></p>
+        <div class="chest-reveal-actions">
+          <button id="reveal-convert-btn">Convert to Chips</button>
+          <button id="reveal-open-again-btn">Open Again</button>
+          <button id="reveal-add-btn" class="primary">Add to Inventory</button>
+          <button id="reveal-go-inventory-btn">Go to Inventory</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script defer src="src/boot-loader.js"></script>
+</body>
+</html>
+
+

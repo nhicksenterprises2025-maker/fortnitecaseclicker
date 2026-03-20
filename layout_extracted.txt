@@ -1,0 +1,1046 @@
+
+
+===== PAGE 1 =====
+
+Game  Name:  Fortnite  Case  Clicker  Game  File  Setup:  HTML  +  CSS  +  JS  AI  Coding/Coding  Software:  Codex  in  VSCode  or  CodePen  if  Codex  fails  UI  Look:  Dark  Gray  background  with  white  text  with  all  game  tabs  on  the  left  hand  side  bar  Game  Overview:  User  Clicks  a  fortnite  chest  and  earns  V-Bucks  per  click.  Then  they  buy  
+different
+ 
+chests
+ 
+and
+ 
+open
+ 
+them
+ 
+to
+ 
+attain
+ 
+weapons
+ 
+for
+ 
+money
+ 
+which
+ 
+they
+ 
+can
+ 
+either
+ 
+gamble
+ 
+or
+ 
+sell.
+ 
+Players
+ 
+can
+ 
+also
+ 
+spend
+ 
+money
+ 
+on
+ 
+upgrades
+ 
+giving
+ 
+them
+ 
+money
+ 
+making
+ 
+boosts.
+ 
+They
+ 
+can
+ 
+also
+ 
+sell
+ 
+weapons
+ 
+for
+ 
+money
+ 
+as
+ 
+well.
+ 
+Weapon
+ 
+Rarity’s:
+ 
+Common
+ 
+-
+ 
+Gray,
+ 
+Uncommon
+ 
+-
+ 
+Green,
+ 
+Rare
+ 
+-
+ 
+Blue,
+ 
+Epic
+ 
+-
+ 
+Purple,
+ 
+Legendary
+ 
+-
+ 
+Orange,
+ 
+Mythic
+ 
+-
+ 
+Gold
+ UI  Tab  Structure:   -  Earn  Vbucks  -  Inventory  -  Shop  -  Casino  (Mini  Games  To  Gamble  Weapons  &  Money)  -  Upgrades  -  Achievements   -  Settings  UI  Layout  For  All  Tabs:  Earn  Vbucks  -  Vbuck  Image  in  the  middle  –  Black  Background  –  players  clicks  and  earns  
+money
+ Inventory  -  Shows  all  weapons  and  price  –  sell  button  –  Shows  total  value  $  –  Display  rarity  
+color
+ Shop  -  Shows  all  different  chest  types  and  prices  –  shows  a  buy  multiple  button  where  user  can  
+buy
+ 
+1,5,10,25,50,100
+ 
+–
+ 
+once
+ 
+users
+ 
+purchases
+ 
+auto
+ 
+send
+ 
+chest
+ 
+to
+ 
+inventory
+ 
+to
+ 
+open
+ Casino  -  Shows  Coinflip,  Slot  Machine,  Jackpot  –  each  game  is  playable  to  able  to  bet  weapons  
+and
+ 
+money
+ 
+in
+ 
+these
+ 
+games
+ Upgrades  -  Shows  an  entire  upgrade  spreadsheet  with  each  category  of  upgrades  and  all  the  
+upgrades
+ 
+and
+ 
+cost
+ 
+and
+ 
+requirements
+ 
+to
+ 
+purchase
+ 
+the
+ 
+upgrade
+ Achievements  -  Shows  all  achievements,  everytime  one  is  completed  the  button  turns  from  not  
+completed
+ 
+to
+ 
+the
+ 
+money
+ 
+reward
+ 
+that
+ 
+is
+ 
+set
+ 
+per
+ 
+achievement
+ Settings  -  TBD  All  Weapons:   Assault  Rifle  Pump  Shotgun  Tactical  Shotgun  Burst  Assault  Rifle  Scoped  Assault  Rifle  Heavy  Shotgun  Submachine  Gun  Suppressed  Submachine  Gun  Burst  SMG  
+Pistol
+ Suppressed  Pistol  
+
+===== PAGE 2 =====
+
+Compact  SMG  Revolver  Hunting  Rifle  Bolt-Action  Sniper  Rifle  Heavy  Sniper  Rifle  Semi-Auto  Sniper  Rifle  Suppressed  Sniper  Rifle  Rocket  Launcher  Grenade  Lauchner  Light  Machine  Gun  Mini  Gun  Hand  Cannon   All  Chest  Types  &  What  They  Contain:   Standard  Chest  -  Common-Rare  Rare  Chest  -  Rare,  Legendary  Freezer  -  Common,  Uncommon  Henchmen  Chest  -  Uncommon  -  Mythic  Block  Chest  -  Epic  -  Mythic   Mini  Games:  3  Games  -Coinflip  -Slot  Machine  -Jackpot   Coin  Flip:  Player  chooses  the  game  then  chooses  what  weapons  they  wanna  bid.  If  they  lose  
+they
+ 
+lose
+ 
+all
+ 
+guns
+ 
+they
+ 
+bidded.
+ 
+If
+ 
+they
+ 
+win
+ 
+they
+ 
+keep
+ 
+their
+ 
+guns
+ 
+and
+ 
+get
+ 
+a
+ 
+cash
+ 
+prize
+ 
+back
+ 
+being
+ 
+the
+ 
+value
+ 
+you
+ 
+put
+ 
+up
+ 
+so
+ 
+basically
+ 
+if
+ 
+you
+ 
+win
+ 
+you
+ 
+2x
+ 
+value
+ 
+for
+ 
+ur
+ 
+guns.
+  Slot  Machine:  Player  chooses  to  either  trade  in  weapons  for  chips  or  money  for  chips  every  1$  =  
+1
+ 
+Chip.
+ 
+Every
+ 
+1$
+ 
+Value
+ 
+on
+ 
+a
+ 
+weapon
+ 
+being
+ 
+traded
+ 
+in
+ 
+is
+ 
+work
+ 
+1.5$
+ 
+so
+ 
+a
+ 
+3$
+ 
+gun
+ 
+for
+ 
+ex.
+ 
+Would
+ 
+be
+ 
+4.5$
+ 
+instead.
+ 
+Then
+ 
+they
+ 
+place
+ 
+their
+ 
+bet
+ 
+min.
+ 
+Of
+ 
+1
+ 
+chip
+ 
+and
+ 
+max
+ 
+of
+ 
+100k.
+ 
+They
+ 
+press
+ 
+spin
+ 
+or
+ 
+auto
+ 
+spin
+ 
+button.
+ 
+Here
+ 
+are
+ 
+the
+ 
+rewards:
+ 3  Bandages  =  2x  3  Mini  Shield  =  3x  3  Big  Pots  =  5x  3  Med-Kits  =  8X  3  Slurp  Juices  =  10x  3  Chug  Splash  =  12x  3  Floppers  =  15x  3  Slurpfish  =  20x  3  Chug-Jugs  =  30x  Mythic  Mushroom  =  100x  (JackPot)  
+
+===== PAGE 3 =====
+
+ Jackpot:  User  places  in  all  weapons  they  wanna  bet  into  the  bet  and  the  higher  the  value  you  
+have
+ 
+the
+ 
+higher
+ 
+ur
+ 
+odds%
+ 
+of
+ 
+winning
+ 
+is
+ 
+then
+ 
+the
+ 
+wheel
+ 
+spins
+ 
+and
+ 
+if
+ 
+it
+ 
+lands
+ 
+on
+ 
+ur
+ 
+name
+ 
+you
+ 
+keep
+ 
+all
+ 
+ur
+ 
+stuff
+ 
+and
+ 
+all
+ 
+other
+ 
+AI
+ 
+players
+ 
+that
+ 
+entered
+ 
+you
+ 
+keep
+ 
+their
+ 
+weapons
+ 
+as
+ 
+well.
+  All  Upgrade  Categories  -Money  Per  Click  -Shop  Discount  -Max  Bet  -Offline  Income  -   You’ve  built  a  very  strong  foundation,  but  if  your  goal  is  a  fully  balanced,  scalable,  long ‑ term  
+incremental
+ 
+game,
+ 
+there
+ 
+are
+ 
+still
+ 
+major
+ 
+formula
+ 
+systems,
+ 
+balancing
+ 
+layers,
+ 
+progression
+ 
+curves,
+ 
+and
+ 
+missing
+ 
+logic
+ 
+that
+ 
+you’ll
+ 
+want
+ 
+to
+ 
+define
+ 
+before
+ 
+coding
+ 
+the
+ 
+“real”
+ 
+version.
+  Below  is  a  complete  audit  of  everything  still  missing  —  broken  into  Formulas,  Systems,  
+Progression,
+ 
+Economy,
+ 
+Casino
+ 
+Logic,
+ 
+Upgrades,
+ 
+Achievements,
+ 
+and
+ 
+Meta
+ 
+Systems.
+  This  is  the  kind  of  list  a  professional  game  designer  would  produce  before  green ‑ lighting  
+development.
+  1.1  V ‑ Bucks  Per  Click  Scaling   Starts  with  .5  Vbucks  Per  Click  Here  The  Full  Upgrade  Sheet  For  More  Vbucks  Per  Click   VBucks  Per  Click  Gain  
+Cost  For  Upgrade  Upgrade  Name  Level   Requirements  
+1  -  0.5   Free  Pickaxe  1  
+2  -  +0.3  (0.8)  150  VB  Pickaxe  ll  2  
+3  -  +0.4  (1.2)  350  VB  Pickaxe  lll  3  
+4  -  +0.5  (1.7)  550  VB  Pickaxe  lV  4  
+5  -  +0.6  (2.3)  900  VB  Pickaxe  V  5  
+6  -  +0.7  (3.0)  1300  VB  Pickaxe  Vl  6  
+7  -  +0.8  (3.8)  1700  VB  Super  Axe  8  
+8  -  +0.9  (4.7)  2200  VB  Super  Axe  MK  ll  10  
+9  -  +1  (5.7)  2900  VB  Super  Axe  MK  lll  12  
+
+===== PAGE 4 =====
+
+10  -  +1.1  (6.8)  3700  VB  Mega  Axe   14  
+11  -  +1.2  (8)  4600  VB  Mega  Axe  v2  17  
+12  -  +1.3  (9.3)  6000  VB  Mega  Axe  v3  20  
+13  -  +1.4  (10.4)  7800  VB  Mega  Axe  v4  23  
+14  -  +1.5  (11.9)  10,000  VB  Galaxy  Pick  27  
+15  -  +1.6  (13.5)  13,000  VB  Galaxy  Pick  Tech-2  31  
+16  -  +1.7  (15.2)  15,500  VB  Stellar  Splitter   33  
+17  -  +1.8  (17)  18,750  VB  Stellar  Splitter  X2  35  
+18  -  +1.9  (18.9)  22,250  VB  Stellar  Splitter  X3  37  
+19  -  +2.5  (21.4)   30,000  VB  Eternal  Pick  39   1.2  Chest  Drop  Rate  Curves  •  Exact  drop  percentages  per  rarity  per  chest  in  google  spreadsheet  Drop  pct%  are  locked  with  each  chest  heres  the  drop  chances  in  each  chest    Standard  Chest  -  Common-Rare  Rare  Chest  -  Rare,  Legendary  Freezer  -  Common,  Uncommon  Henchmen  Chest  -  Uncommon  -  Mythic  Block  Chest  -  Epic  -  Mythic  
+PCT  Chances  Vbucks  Cost  
+Standard  Chest  65%  Common,  25%  Uncommon,  10%  Rare  
+250  VB  
+Rare  Chest  70%  Rare,  25%  Epic,  5%  Legendary  
+3,000  VB  
+Freezer  85%  Common,  15%  Uncommon  
+80  VB  
+Henchmen  68.1%  Uncommon,  18.6%  Rare,  8.8%  Epic,  3.8%  Legendary,  0.7%  Mythic  
+1,200  VB  
+
+===== PAGE 5 =====
+
+Block  Chest   86%  Epic,  12%  Legendary,  2%  Mythic  
+6,000  VB  
+1.3  Weapon  Value  Formula  Weapon  Prices  are  specified  in  google  sheets  Every  upgrade  to  weapon  value  stacks  pct  to  weapon  applied  too.  For  Ex.  if  a  weapons  value  is  
+34
+ 
+VB
+ 
+  1.5  Offline  Income  Formula   •  Offline  time  cap  (8  HRS)  •  Offline  multiplier  (0.70x)  Can  only  earn  offline  if  USER  has  VB  P/S  Upgrade  unlocked   Inventory  Logic   •  Sorting  (by  rarity,  value,  alphabetical)  •  Filtering  (rarity,  type)  •  Bulk  selling   Sell  1,  10,  25,  50,  100,  All  Buttons.  Sell  All  Below  10,  25,  50,  100,  250  VB  Buttons  •  Bulk  selecting  for  casino  -  Player  can  bulk  select  when  betting  in  the  casino  tab    Shop  Logic   When  User  buys  chest  it  auto  goes  to  inventory  where  then  user  opens  the  case  —  Animation  •  Open  All  Chests  button  •  Chest  opening  animation  (Spins  a  wheel  of  18  Weapons  On  a  Wheel  all  with  each  %  chances  
+of
+ 
+attaining
+ 
+one
+ 
+weapon
+ 
+is
+ 
+chosen
+ 
+a
+ 
+pop
+ 
+up
+ 
+with
+ 
+the
+ 
+weapon
+ 
+image
+ 
+saying
+ 
+“Congratulations”
+ 
+then
+ 
+shows
+ 
+weapon
+ 
+rarity
+ 
+and
+ 
+value)
+ 
+This
+ 
+animation
+ 
+is
+ 
+skippable
+ 
+via
+ 
+button
+ 
+on
+ 
+bottom
+ 
+right)
+ •  Chest  queue  system  -  Max  User  Can  buy  of  any  chest  at  a  time  is  1000.  Cooldown  on  each  
+chest
+ 
+is
+ 
+different
+ 
+heres
+ 
+the
+ 
+table
+ 
+below
+  Chest  Type  Purchase  Cooldown  
+Standard  Chest  1k  every  15s  
+Rare  Chest  1k  every  2m  
+Freezer  1k  every  5s  
+Henchmen  1k  every  1m  
+Block  Chest   1k  every  5m    
+
+===== PAGE 6 =====
+
+Casino  Logic  4.1  Coinflip  •  House  edge  (3.5%)  •  Max  bet  formula  is  all  based  on  ur  Max  Bet  Upgrade  Level  •  NO  Cooldown  system   Awards  PCT%  Probabilities   3  Bandages  =  2x  -  13.1%  3  Mini  Shield  =  3x  -  8.9%  3  Big  Pots  =  5x  -  5.6%  3  Med-Kits  =  8X  -  3.2%  3  Slurp  Juices  =  10x  -  1.5%  3  Chug  Splash  =  12x  -  0.8%  3  Floppers  =  15x  -  0.5%  3  Slurpfish  =  20x  -  0.1%  3  Chug-Jugs  =  30x  -  0.01%  Mythic  Mushroom  =  100x  (JackPot)  -  0.001%  Total  PCT%  -  33.711%   Return  to  player  is  based  off  of  which  reward  was  won  for  ex  if  i  put  10  chips  in  and  win  3  chug  
+jugs
+ 
+thats
+ 
+300
+ 
+chips
+ 
+one
+ 
+rather
+ 
+than
+ 
+3
+ 
+bandages
+ 
+is
+ 
+20
+ 
+chips
+ 
+bc
+ 
+it
+ 
+has
+ 
+a
+ 
+2x
+ 
+multiplier
+ 
+not
+ 
+30
+  Auto  Spin  Logic  -User  enters  chip  amount  -User  presses  auto  spin  button  -Spins  are  1.5  speed  -After  WIN/LOSS  spin  again  til  either  user  stops  auto  spin  or  user  is  out  of  chips   Chip  Conversion  Formula  Weapons  Table   4.3  Jackpot   Max  number  of  players  in  one  jackpot  game  is  10,  with  minimum  bet  value  at  1,000  This  is  how  a  normal  jackpot  game  goes.  User  &  9  other  AIs  All  9  other  ais  bet  anywhere  from  1-15k  in  weapon  value  with  ai  betting  more  small  than  large  
+with
+ 
+each
+ 
+ai
+ 
+having
+ 
+these
+ 
+odds
+ 
+to
+ 
+bet
+ 
+amounts
+ 1-2k  =  60%  3-4K  =  16%  5-7K  =  11%  7-9K  =  8%  10-12K  =  4%  13-15K  =  1%  
+
+===== PAGE 7 =====
+
+A  Wheel  then  spins  and  the  more  you  bet  the  higher  odds  you  have  to  win  so  if  total  pot  is  43.5k  
+and
+ 
+USER
+ 
+bets
+ 
+12.3k
+ 
+in
+ 
+weapon
+ 
+value
+ 
+user
+ 
+has
+ 
+roughly
+ 
+a
+ 
+27%
+ 
+chance
+ 
+to
+ 
+win
+ 
+all
+ 
+value.
+ 
+So
+ 
+user
+ 
+then
+ 
+takes
+ 
+up
+ 
+27
+ 
+out
+ 
+of
+ 
+100
+ 
+spots
+ 
+on
+ 
+the
+ 
+wheel.
+ 
+If
+ 
+user
+ 
+loses
+ 
+they
+ 
+lose
+ 
+all
+ 
+weapons
+ 
+betted
+  •  Prestige  shop  Each  prestige  offers  and  new  and  different  type  of  chest  with  different  weapons  and  raritys  all  
+around
+ Each  Prestige  Chest  and  stats  are  in  google  sheets    ✅  8.  Missing  Economy  Balancing   •  Inflation  control  •  Money  sinks  •  V ‑ Buck  sinks  •  Anti ‑ inflation  formulas  •  Late ‑ game  scaling  CHAT  GPT  CALCULATES  THIS   Settings  Logic   •  Sound  toggle  •  Animation  toggle  •  Auto ‑ sell  toggle  •  Auto ‑ open  toggle  •  Casino  safety  mode  •  Data  export/import  •  Reset  confirmation    
+Fortnite  Case  Clicker  —  UI  Layout  
+Document
+ 
+Universal  Design  Principles  
+●  Theme:  Dark  gray  background  (#1C1C1C),  white  text  (#FFFFFF),  occasional  accent  
+colors
+ 
+for
+ 
+rarity
+ 
+(Common:
+ 
+Gray,
+ 
+Uncommon:
+ 
+Green,
+ 
+Rare:
+ 
+Blue,
+ 
+Epic:
+ 
+Purple,
+ 
+Legendary:
+ 
+Orange,
+ 
+Mythic:
+ 
+Gold).
+ 
+ 
+
+===== PAGE 8 =====
+
+●  Navigation:  Fixed  vertical  sidebar  on  left  with  all  tabs.  Active  tab  highlighted  with  accent  
+color.
+ 
+ ●  Font:  Clean,  esports-friendly  sans-serif  (e.g.,  Roboto,  Montserrat).  
+ ●  Icons:  Chest  images,  weapon  images,  V-Buck  icon  for  main  click.  
+ ●  Animations:  Chest  opening  wheel,  coinflip,  slot  machine  spin,  jackpot  wheel.  
+Toggleable
+ 
+in
+ 
+Settings.
+ 
+ ●  Responsiveness:  Supports  1080p  and  1440p  resolutions.  Elements  scale  but  remain  
+readable.
+ 
+ 
+ 
+1.  Sidebar  Navigation  
+Components:  
+●  Logo:  “VBUCKS”  at  top  
+ ●  Tabs  (vertical  list):  
+ 1.  Earn  V-Bucks  
+ 2.  Inventory  
+ 3.  Shop  
+ 4.  Casino  
+ 5.  Upgrades  
+ 6.  Achievements  
+ 7.  Settings  
+ 
+Behavior:  
+●  Clicking  a  tab  switches  the  main  content  to  that  tab.  
+ 
+
+===== PAGE 9 =====
+
+●  Active  tab  highlighted.  
+ ●  Tooltips  appear  on  hover  with  tab  description.  
+ 
+ 
+2.  Earn  V-Bucks  Tab  
+Purpose:  Primary  money  generation  via  click.  
+Layout:  
+●  Centered  V-Bucks  chest  image  (clickable).  
+ ●  Large  text  above/below:  “+  VB  per  Click”.  
+ ●  Current  V-Bucks  balance  visible  at  top.  
+ ●  Upgrade  indicators  visible  (small  panel  at  bottom:  Money  per  Click  upgrades).  
+ ●  Optional:  “Prestige”  indicator  if  reached.  
+ 
+Interactions:  
+●  Clicking  chest  increases  V-Bucks  by  current  per-click  value.  
+ ●  Hover  shows  potential  upgrade  boost.  
+ 
+ 
+3.  Inventory  Tab  
+Purpose:  Display  all  weapons  and  manage  selling.  
+Layout:  
+●  Dark  gray  background,  white  letters.  
+ ●  Grid  view  of  all  weapons  (image  +  name  +  rarity  border).  
+ 
+
+===== PAGE 10 =====
+
+●  Sell  button  on  each  weapon  showing  current  value  in  VB.  
+ ●  Bulk  sell  options  at  top/bottom:  Sell  All  Below  5/10/25/50/100/250  VB.  
+ ●  Sorting  buttons:  Rarity,  Value,  Alphabetical.  
+ ●  Pagination:  Previous  /  Next  buttons  for  long  inventory.  
+ ●  Display  total  weapon  value  prominently.  
+ 
+Interactions:  
+●  Clicking  “Sell”  deducts  weapon  and  adds  VB.  
+ ●  Multi-select  for  bulk  casino  betting.  
+ ●  Hover  shows  full  weapon  stats.  
+ 
+ 
+4.  Shop  Tab  
+Purpose:  Purchase  chests.  
+Layout:  
+●  Grid  of  all  chest  types  with  images  and  rarity  indicators.  
+ ●  Chest  price  in  VB  clearly  shown.  
+ ●  “Buy  1  /  5  /  10  /  25  /  50  /  100”  buttons  below  each  chest.  
+ ●  Chest  cooldown  indicator  (progress  bar  or  timer  overlay).  
+ ●  Total  VB  balance  at  top.  
+ 
+Interactions:  
+●  Buying  automatically  adds  chest  to  inventory.  
+ ●  Auto-open  animation  optional  toggle.  
+ 
+
+===== PAGE 11 =====
+
+●  Hover  shows  chest  drop  rates  per  rarity.  
+ 
+Chest  Drop  Rates:  
+●  Standard:  Common  65%,  Uncommon  25%,  Rare  10%  
+ ●  Rare  Chest:  Rare  70%,  Epic  25%,  Legendary  5%  
+ ●  Freezer:  Common  85%,  Uncommon  15%  
+ ●  Henchmen:  Uncommon  68.1%,  Rare  18.6%,  Epic  8.8%,  Legendary  3.8%,  Mythic  0.7%  
+ ●  Block  Chest:  Epic  86%,  Legendary  12%,  Mythic  2%  
+ 
+ 
+5.  Casino  Tab  
+Purpose:  Gamble  weapons  and  VB  in  mini-games.  
+Layout:  
+●  Top:  VB  balance  and  total  chips.  
+ ●  Three  main  buttons  for  mini-games:  Coinflip,  Slot  Machine,  Jackpot.  
+ ●  Trade  panel:  Convert  weapons  to  chips  (0.75x  value)  or  VB  to  chips  (1:1).  
+ 
+Mini-Games:  
+Coinflip  
+●  Player  selects  weapons  to  bet.  
+ ●  Shows  total  value  wagered.  
+ ●  Win  doubles  the  wager,  lose  loses  all  bet  weapons.  
+ ●  House  edge:  3.5%.  
+ 
+Slot  Machine  
+
+===== PAGE 12 =====
+
+●  Bet  chips  or  weapons  converted  to  chips.  
+ ●  Auto-spin  option.  
+ ●  Rewards:  
+ ○  3  Bandages  =  2x  
+ ○  3  Mini  Shield  =  3x  
+ ○  3  Big  Pots  =  5x  
+ ○  3  Med-Kits  =  8x  
+ ○  3  Slurp  Juices  =  10x  
+ ○  3  Chug  Splash  =  12x  
+ ○  3  Floppers  =  15x  
+ ○  3  Slurpfish  =  20x  
+ ○  3  Chug-Jugs  =  30x  
+ ○  Mythic  Mushroom  =  100x  (Jackpot)  
+ 
+Jackpot  
+●  Max  10  players  per  game  (1  user  +  9  AI).  
+ ●  User  selects  weapons  to  bet;  AI  bets  randomized  value.  
+ ●  Odds  proportional  to  bet  value.  
+ ●  Wheel  spins,  if  user  wins,  they  take  all  weapons  in  pot.  
+ 
+ 
+6.  Upgrades  Tab  
+Purpose:  Improve  earnings,  max  bet,  offline  income,  and  more.  
+
+===== PAGE 13 =====
+
+Layout:  
+●  Spreadsheet-style  table:  Category  |  Upgrade  |  Cost  |  Level  Requirement  |  Action  Button.  
+ ●  Upgrade  categories:  
+ 1.  Money  per  Click  
+ 2.  Shop  Discount  
+ 3.  Max  Bet  
+ 4.  Offline  Income  
+ 5.  XP  Boost  
+ 
+Interactions:  
+●  Buy  button  activates  upgrade  and  updates  stats  immediately.  
+ ●  Hover  shows  tooltip  with  benefits  and  scaling  formulas.  
+ 
+ 
+7.  Achievements  Tab  
+Purpose:  Track  progress  and  rewards.  
+Layout:  
+●  Sections  by  category  (Total  Clicks,  VB  Earned,  Weapons  Earned,  Chests  Bought,  
+Casino
+ 
+Wins,
+ 
+Mythics
+ 
+Earned).
+ 
+ ●  Each  achievement  displayed  with  progress  bar  and  reward  amount.  
+ ●  Completed  achievements  display  “Collect”  button  for  VB  reward.  
+ ●  Unlocked  achievements  highlight  with  gold  border.  
+ 
+Interactions:  
+
+===== PAGE 14 =====
+
+●  Click  “Collect”  adds  VB  to  balance.  
+ ●  Tooltip  shows  requirements  and  reward.  
+ 
+ 
+8.  Settings  Tab  
+Purpose:  Customize  gameplay  and  UI.  
+Layout:  
+●  Toggles  /  switches:  
+ ○  Sound  On/Off  
+ ○  Animations  On/Off  
+ ○  Auto-sell  toggle  
+ ○  Auto-open  toggle  
+ ○  Casino  Safety  Mode  
+ ●  Buttons:  
+ ○  Export/Import  Save  Data  
+ ○  Reset  Confirmation  
+ 
+Interactions:  
+●  All  settings  save  immediately.  
+ ●  Confirmation  for  destructive  actions.  
+ 
+ 
+9.  Visual  &  Interaction  Enhancements  
+
+===== PAGE 15 =====
+
+●  Rarity  Borders:  Each  weapon/chest  image  outlined  in  rarity  color.  
+ ●  Hover  Effects:  Glow  or  slight  zoom  on  hover  for  interactive  elements.  
+ ●  Chest  Animation:  Wheel  spins  for  loot  drop,  popup  shows  weapon  image,  rarity,  and  
+value.
+ 
+Skippable
+ 
+via
+ 
+bottom-right
+ 
+button.
+ 
+ ●  Responsive  Sidebar:  Collapsible  on  smaller  screens.  
+ ●  Economy  Feedback:  Value  gained  flashes  briefly  above  inventory  or  click  area.  
+        Future  Implementations  •  Daily  rewards  •  Leaderboards  •  Limited ‑ time  chests       
